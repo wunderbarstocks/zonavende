@@ -1,0 +1,9 @@
+PRODUCT.md
+DESIGN.md
+.impeccable/
+db/
+api/
+supabase/
+vercel.json
+.vercelignore
+.vercel/

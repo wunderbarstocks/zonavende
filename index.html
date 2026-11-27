@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zonavende</title>
+<meta name="description" content="Leads de propietarios que quieren vender su vivienda, por código postal. Exclusivos o compartidos, con precio por lead a la vista.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+/* VOICE directo y de calle, comercial sin humo
+   IDEA el cartel naranja SE VENDE colgado del balcón
+   PICTURE fachada con barandillas de hierro y el cartel del lead colgando
+   COLOUR naranja señal, tinta negra, blanco de cartulina
+   TYPE Archivo estrecho 800 impreso + Permanent Marker escrito a mano
+   LAYOUT título arriba a lo ancho; debajo formulario | fachada; móvil: título, fachada, formulario */
+:root{color-scheme:light dark;--org:#ff5a1f;--blk:#141414;--bg:light-dark(#ffffff,#161413);--ink:light-dark(#141414,#f3efe9);--mut:light-dark(#57514a,#b8b0a6);--line:light-dark(#e7e1d9,#34302c);--soft:light-dark(#fff2eb,#211915);--focus:light-dark(#141414,#ff5a1f)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px;scrollbar-color:var(--org) var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+::selection{background:var(--blk);color:var(--org)}
+a{color:inherit;text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+h1,h2,h3,p{margin:0}
+h1,h2{text-wrap:balance}
+.band{padding-block:clamp(40px,5vw,84px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.disp{font-family:Archivo,'Arial Narrow',sans-serif;font-stretch:68%;font-weight:800;line-height:1.02;letter-spacing:-.01em}
+.hand{font-family:'Permanent Marker','Segoe Print',cursive;font-weight:400}
+h2{font-size:clamp(32px,4vw,46px)}
+h3{font-size:21px;font-stretch:82%;font-weight:750;line-height:1.2}
+.mut{color:var(--mut)}
+.lead{font-size:18px;max-width:58ch;margin-top:14px}
+.i{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;width:24px;height:24px;flex:none}
+.hero{background:var(--org);color:var(--blk);--focus:#141414}
+.nav{display:flex;flex-wrap:wrap;align-items:center;gap:8px 28px;margin-bottom:clamp(28px,4vw,52px)}
+.brand{display:flex;align-items:center;gap:10px;font-size:27px;text-decoration:none;margin-right:auto}
+.brand .i{width:30px;height:30px;stroke-width:2.2}
+.nav .l{font-weight:600;font-size:16px;text-decoration:none;padding:10px 0}
+.nav .l:hover{text-decoration:underline}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 24px;border:0;border-radius:4px;background:var(--blk);color:#fff;font:700 17px/1.1 Archivo,sans-serif;cursor:pointer;text-decoration:none;transition:background .15s,transform .1s}
+.btn:hover{background:#333}
+.btn:active{transform:translateY(1px)}
+.top{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:18px 48px;align-items:end;margin-bottom:32px}
+.top h1{font-size:clamp(38px,5vw,58px)}
+.top p{font-size:18px;max-width:44ch}
+.stage{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:28px}
+.strip{background:#fff;color:var(--blk);border-radius:6px;padding:26px;display:grid;gap:16px;align-content:start;box-shadow:0 14px 28px -16px rgba(90,25,0,.55)}
+.strip .disp{font-size:30px}
+label{display:block;font-weight:650;font-size:15px;margin-bottom:6px}
+select,input,textarea{font:16px Archivo,sans-serif;width:100%;min-height:48px;padding:10px 12px;border:2px solid #141414;border-radius:4px;background:#fff;color:#141414}
+.row2{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:12px}
+.seg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border:2px solid #141414;border-radius:4px;overflow:hidden}
+.seg input{position:absolute;opacity:0;width:1px;height:1px;min-height:0}
+.seg label{margin:0;display:flex;flex-direction:column;justify-content:center;min-height:58px;padding:8px 14px;cursor:pointer;font-size:17px;font-weight:700}
+.seg label span{font-size:14px;font-weight:500}
+#t-co+label{border-left:2px solid #141414}
+.seg input:checked+label{background:#141414;color:#fff}
+.seg input:focus-visible+label{outline:3px solid var(--org);outline-offset:-6px}
+.note{font-size:15px;color:#4a443d}
+.err{color:#b3261e;font-size:15px;font-weight:600}
+.err:empty{display:none}
+.small{font-size:14px;color:#4a443d}
+.pic{position:relative;min-height:450px;border-radius:6px;overflow:hidden;background:#e8e1d7}
+.pic>svg{position:absolute;inset:0;width:100%;height:100%}
+.sign{position:absolute;right:6%;bottom:8%;width:min(300px,66%);background:var(--org);color:#141414;border-radius:5px;padding:10px 12px 12px;box-shadow:0 16px 22px -12px rgba(0,0,0,.5);transform:rotate(-2deg);transform-origin:50% -44px}
+.sign::before,.sign::after{content:"";position:absolute;top:-44px;width:2px;height:48px;background:#2b2b2b}
+.sign::before{left:18%;transform:rotate(9deg)}
+.sign::after{right:18%;transform:rotate(-9deg)}
+.sign .t{display:block;text-align:center;font-size:clamp(36px,4vw,48px)}
+.sign .w{background:#fff;border-radius:3px;padding:8px 12px;margin-top:6px;font-size:clamp(16px,1.55vw,19px);line-height:1.35}
+.swing{animation:sw 1.2s cubic-bezier(.2,.7,.2,1)}
+@keyframes sw{0%{transform:rotate(-10deg)}35%{transform:rotate(6deg)}65%{transform:rotate(-4deg)}100%{transform:rotate(-2deg)}}
+.cap{font-size:13px;margin-top:10px;text-align:right}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 56px;align-items:start}
+.checks{list-style:none;padding:0;margin:24px 0 0}
+.checks li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;padding:13px 0;border-top:1px solid var(--line)}
+.checks .i{color:var(--org);stroke-width:2.6;margin-top:2px}
+.ficha{border:2px solid var(--ink);border-radius:6px;overflow:hidden;background:var(--bg)}
+.ficha header{background:var(--org);color:#141414;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 16px;padding:12px 18px}
+.ficha header .disp{font-size:26px}
+.ficha dl{margin:0;display:grid;grid-template-columns:max-content minmax(0,1fr)}
+.ficha dt,.ficha dd{margin:0;padding:11px 18px;border-top:1px solid var(--line)}
+.ficha dt{color:var(--mut);font-size:15px;padding-right:0}
+.ficha dd{font-weight:600}
+.ok{display:inline-flex;align-items:center;gap:4px;font-size:14px;font-weight:500;color:var(--mut);margin-left:6px;white-space:nowrap}
+.ok .i{width:16px;height:16px;color:var(--org);stroke-width:3}
+.route{list-style:none;margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;position:relative}
+.route::before{content:"";position:absolute;left:29px;right:calc(25% - 36px);top:27px;height:4px;background:var(--org)}
+.route li{position:relative}
+.route .ic{width:58px;height:58px;border-radius:50%;background:var(--bg);border:3px solid var(--org);display:grid;place-items:center;margin-bottom:16px}
+.route h3{margin-bottom:6px}
+.route p{color:var(--mut)}
+.prices-band{background:var(--soft)}
+.prices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr)) minmax(0,1.15fr);gap:24px;margin-top:36px}
+.card{background:var(--org);color:#141414;border-radius:6px;padding:12px 14px 20px;display:flex;flex-direction:column;box-shadow:0 14px 26px -18px rgba(90,25,0,.6)}
+.card .t{font-size:34px;text-align:center}
+.card .w{background:#fff;border-radius:4px;padding:12px 14px;margin:8px 0 16px;text-align:center}
+.card .p{font-size:clamp(52px,5.4vw,68px);line-height:1.05;white-space:nowrap}
+.card ul{margin:0;padding-left:20px;font-size:16px;display:grid;gap:4px}
+.calc{border:2px solid var(--ink);border-radius:6px;padding:22px;display:grid;gap:12px;align-content:start;background:var(--bg)}
+.calc input{border:0;padding:0;background:transparent;accent-color:var(--org);min-height:44px}
+.calc .n{font-size:34px}
+.res{display:grid;grid-template-columns:minmax(0,1fr) max-content;gap:6px 14px;border-top:1px solid var(--line);padding-top:14px;align-items:baseline}
+.res strong{font-size:20px;font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}
+.res .mut{grid-column:1/-1;font-size:14px}
+.faq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 56px;margin-top:28px}
+details{border-top:1px solid var(--line)}
+summary{cursor:pointer;font-weight:700;font-size:18px;padding:15px 36px 15px 0;list-style:none;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";position:absolute;right:6px;top:24px;width:14px;height:14px;background:linear-gradient(currentColor,currentColor) center/14px 2px no-repeat,linear-gradient(currentColor,currentColor) center/2px 14px no-repeat}
+details[open] summary::after{background:linear-gradient(currentColor,currentColor) center/14px 2px no-repeat}
+summary:hover{color:var(--org)}
+details p{padding:0 0 18px;color:var(--mut);max-width:60ch}
+.cta{background:var(--org);color:#141414;--focus:#141414}
+.cta .lead{color:#2a1a10}
+.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 16px}
+.form .full{grid-column:1/-1}
+.chk{display:flex;gap:10px;align-items:flex-start;font-weight:500;font-size:15px;margin:0}
+.chk input{width:22px;min-height:22px;height:22px;flex:none;accent-color:#141414;margin-top:1px}
+.msg{font-weight:700;font-size:15px}
+.msg:empty{display:none}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+footer a{color:#efeae3}
+footer{background:#141414;color:#efeae3}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px 40px}
+footer .brand{font-size:24px;margin:0}
+footer p{color:#bdb5ab;font-size:15px}
+@media (prefers-reduced-motion:reduce){.swing{animation:none}.btn{transition:none}}
+@media (max-width:980px){.nav .l2{display:none}.prices{grid-template-columns:repeat(2,minmax(0,1fr))}.calc{grid-column:1/-1}}
+@media (max-width:900px){.route{grid-template-columns:minmax(0,1fr);gap:22px}.route::before{left:27px;right:auto;top:30px;bottom:30px;width:4px;height:auto}.route li{display:grid;grid-template-columns:58px minmax(0,1fr);gap:2px 18px}.route .ic{grid-row:span 2;margin:0}}
+@media (max-width:780px){.top,.stage,.two,.faq{grid-template-columns:minmax(0,1fr)}.stage>div:last-child{order:-1}.pic{min-height:330px}.cap{text-align:left}}
+@media (max-width:600px){.nav .l{display:none}.btn.nb{padding:0 16px;min-height:44px;font-size:16px}.prices,.form,.row2{grid-template-columns:minmax(0,1fr)}.strip{padding:20px}.pic{min-height:300px}.sign{width:72%}.ficha dl{grid-template-columns:minmax(0,1fr)}.ficha dd{border-top:0;padding-top:0}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-sign" viewBox="0 0 24 24"><path d="M8 3 5 9M16 3l3 6"/><rect x="2" y="9" width="20" height="12" rx="1.5"/><path d="M6 17h12"/></symbol>
+<symbol id="i-ad" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M9 13l3-2.5 3 2.5v3.5H9z"/><path d="M11 19h2"/></symbol>
+<symbol id="i-sms" viewBox="0 0 24 24"><path d="M4 5h16v10H10l-4 4v-4H4z"/><path d="M8.5 10h.01M12 10h.01M15.5 10h.01"/></symbol>
+<symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></symbol>
+<symbol id="i-call" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1z"/></symbol>
+<symbol id="i-ok" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+</svg>
+
+<header class="hero band">
+<div class="wrap">
+<nav class="nav" aria-label="Principal">
+<a class="brand disp" href="#"><svg class="i"><use href="#i-sign"/></svg>ZONAVENDE</a>
+<a class="l" href="#como">Cómo funciona</a>
+<a class="l" href="#precios">Precios</a>
+<a class="l l2" href="#reclamar">Reclamaciones</a>
+<a class="l l2" href="#preguntas">Preguntas</a>
+<a class="btn nb" href="#reservar">Reservar zona</a>
+</nav>
+<div class="top">
+<h1 class="disp">Propietarios que quieren vender, en tu código postal.</h1>
+<p>Captamos con anuncios a particulares que piden valorar su vivienda y te pasamos sus datos para que les llames. Pagas solo por lead recibido. Sin cuota y sin permanencia.</p>
+</div>
+<div class="stage">
+<form class="strip" id="zona" novalidate>
+<p class="disp">Elige tu zona</p>
+<div class="row2">
+<div><label for="prov">Provincia</label><select id="prov"></select></div>
+<div><label for="cp">Código postal</label><input id="cp" inputmode="numeric" autocomplete="postal-code" maxlength="5" value="28039" aria-describedby="cp-err"></div>
+</div>
+<p class="err" id="cp-err" role="alert"></p>
+<div class="seg" role="radiogroup" aria-label="Tipo de lead">
+<input type="radio" id="t-ex" name="tipo" value="exclusivo" checked><label for="t-ex">Exclusivo<span>89 € + IVA por lead</span></label>
+<input type="radio" id="t-co" name="tipo" value="compartido"><label for="t-co">Compartido<span>49 € + IVA por lead</span></label>
+</div>
+<p class="note" id="tipo-note">Solo tu agencia recibe a los propietarios de este código postal.</p>
+<button class="btn" id="go" type="submit">Reservar el 28039</button>
+<p class="small">Sin compromiso: primero te confirmamos si el código postal está libre.</p>
+</form>
+<div>
+<div class="pic">
+<svg id="facade" viewBox="0 0 600 480" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Fachada de un edificio con balcones y carteles de se vende"></svg>
+<div class="sign" id="sign" aria-live="polite">
+<b class="t disp">SE VENDE</b>
+<div class="w hand"><span id="s-a">Piso · 3 hab. · 85 m²</span><br><span id="s-b">28039 Madrid</span><br><span id="s-c">vende en menos de 3 meses</span><br><span id="s-d">tel. 6•• ••• 318</span></div>
+</div>
+</div>
+<p class="cap">Lead de ejemplo. Los nombres y datos de las fichas de esta página son ficticios.</p>
+</div>
+</div>
+</div>
+</header>
+
+<main>
+<section class="band" id="ficha">
+<div class="wrap two">
+<div>
+<h2 class="disp">Cada lead es un propietario con nombre, zona y plazo.</h2>
+<p class="lead mut">No vendemos listas. Cada ficha viene de alguien que hoy ha pedido valorar su vivienda y ha aceptado que le llame una agencia de su zona.</p>
+<ul class="checks">
+<li><svg class="i"><use href="#i-ok"/></svg><span>Revisado antes de enviártelo: teléfono español válido, código postal correcto y sin duplicados.</span></li>
+<li><svg class="i"><use href="#i-ok"/></svg><span>Te llega por correo o WhatsApp; si quieres, también a tu CRM o a una hoja de Google.</span></li>
+<li><svg class="i"><use href="#i-ok"/></svg><span>El propietario sabe que le llamará una agencia de su zona: lo aceptó al pedir la valoración.</span></li>
+</ul>
+</div>
+<article class="ficha" aria-label="Ficha de lead de ejemplo">
+<header><span class="disp" id="fh">Nuevo lead · Exclusivo</span><span id="f-hace">hace 4 min</span></header>
+<dl>
+<dt>Propietario</dt><dd id="f-nom">Lucía M.</dd>
+<dt>Teléfono</dt><dd><span id="f-tel">6•• ••• 318</span><span class="ok"><svg class="i"><use href="#i-ok"/></svg>revisado</span></dd>
+<dt>Inmueble</dt><dd id="f-inm">Piso · 3 hab. · 85 m²</dd>
+<dt>Ubicación</dt><dd id="f-ubi">28039 Madrid · Tetuán</dd>
+<dt>Quiere vender</dt><dd id="f-plazo">en menos de 3 meses</dd>
+<dt>Motivo</dt><dd id="f-mot">Se muda a otra ciudad</dd>
+<dt>Mejor hora</dt><dd id="f-hora">de 18 a 20 h</dd>
+</dl>
+</article>
+</div>
+</section>
+
+<section class="band" id="como">
+<div class="wrap">
+<h2 class="disp">Así llega un propietario hasta ti</h2>
+<ol class="route">
+<li><span class="ic"><svg class="i"><use href="#i-ad"/></svg></span><h3>Ve nuestro anuncio</h3><p>En Instagram, Facebook o Google: «¿Cuánto vale tu casa? Valoración gratis en 2 minutos».</p></li>
+<li><span class="ic"><svg class="i"><use href="#i-sms"/></svg></span><h3>Pide la valoración</h3><p>Indica cómo es su vivienda, cuándo quiere vender y a qué hora prefiere que le llamen.</p></li>
+<li><span class="ic"><svg class="i"><use href="#i-bell"/></svg></span><h3>Te lo enviamos</h3><p>Revisamos la solicitud y, si el código postal es tuyo, te enviamos la ficha. Si es compartido, como mucho a una agencia más.</p></li>
+<li><span class="ic"><svg class="i"><use href="#i-call"/></svg></span><h3>Lo llamas tú</h3><p>Haces la valoración y te ganas el encargo. Si el lead no cumple, lo reclamas.</p></li>
+</ol>
+</div>
+</section>
+
+<section class="band prices-band" id="precios">
+<div class="wrap">
+<h2 class="disp">Precio por lead, a la vista.</h2>
+<p class="lead mut">Cargas saldo y cada lead se descuenta al recibirlo. Puedes pausar o cambiar de zona cuando quieras.</p>
+<div class="prices">
+<div class="card"><b class="t disp">COMPARTIDO</b><div class="w"><div class="p hand">49 €</div><div>+ IVA por lead</div></div>
+<ul><li>Lo reciben como mucho 2 agencias</li><li>Bueno para probar una zona nueva</li><li>Misma ficha y misma garantía</li></ul></div>
+<div class="card"><b class="t disp">EXCLUSIVO</b><div class="w"><div class="p hand">89 €</div><div>+ IVA por lead</div></div>
+<ul><li>Solo para tu agencia</li><li>Nadie más recibe a ese propietario</li><li>Puedes reservar el código postal entero</li></ul></div>
+<div class="calc">
+<h3>¿Cuánto gastarías al mes?</h3>
+<label for="n">Leads al mes: <span class="n disp" id="n-out">20</span></label>
+<input type="range" id="n" min="5" max="100" step="5" value="20">
+<div class="res"><span>Compartido</span><strong id="r-co">980 € + IVA</strong><span>Exclusivo</span><strong id="r-ex">1780 € + IVA</strong><span class="mut" id="r-iva">Con IVA (21 %): 1185,80 € y 2153,80 €</span></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band" id="reclamar">
+<div class="wrap two">
+<div>
+<h2 class="disp">Si un lead no sirve, no lo pagas.</h2>
+<p class="lead mut">Lo reclamas en las 72 horas siguientes desde el mismo aviso. Lo revisamos y te devolvemos el lead como saldo.</p>
+</div>
+<ul class="checks">
+<li><svg class="i"><use href="#i-ok"/></svg><span>El teléfono no existe o es de otra persona.</span></li>
+<li><svg class="i"><use href="#i-ok"/></svg><span>Quien contesta no es el propietario.</span></li>
+<li><svg class="i"><use href="#i-ok"/></svg><span>No quiere vender ni valorar su vivienda.</span></li>
+<li><svg class="i"><use href="#i-ok"/></svg><span>El lead está repetido o es de otro código postal.</span></li>
+</ul>
+</div>
+</section>
+
+<section class="band" id="preguntas">
+<div class="wrap">
+<h2 class="disp">Preguntas de agencias</h2>
+<div class="faq">
+<div>
+<details><summary>¿De dónde salen los propietarios?</summary><p>De nuestras propias campañas en Meta y Google con una valoración gratuita. No compramos bases de datos ni hacemos llamadas en frío.</p></details>
+<details><summary>¿El propietario sabe que le vas a llamar?</summary><p>Sí. Al pedir la valoración acepta que le llame una agencia inmobiliaria de su zona, como mucho dos.</p></details>
+<details><summary>¿Hay cuota mensual o permanencia?</summary><p>No. Cargas saldo, pagas por lead recibido y paras cuando quieras.</p></details>
+</div>
+<div>
+<details><summary>¿Y si mi código postal ya está cogido?</summary><p>Si otra agencia lo tiene en exclusiva, te avisamos y te ofrecemos los códigos postales de alrededor.</p></details>
+<details><summary>¿Cuántos leads voy a recibir?</summary><p>Depende de la zona y de la época del año. Antes de empezar te damos una estimación para tus códigos postales; no prometemos un número que no podemos garantizar.</p></details>
+<details><summary>¿Cómo me llegan?</summary><p>Por correo o WhatsApp en cuanto revisamos la solicitud. Si trabajas con un CRM o una hoja de Google, los enviamos directamente allí.</p></details>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band cta" id="reservar">
+<div class="wrap two">
+<div>
+<h2 class="disp">Reserva tu código postal antes que la agencia de al lado.</h2>
+<p class="lead">Te contestamos en un día laborable con la disponibilidad de tu zona y una estimación de leads.</p>
+</div>
+<form class="strip form" id="alta" novalidate>
+<div><label for="f-nombre">Nombre</label><input id="f-nombre" autocomplete="name" required></div>
+<div><label for="f-agencia">Agencia</label><input id="f-agencia" autocomplete="organization" required></div>
+<div><label for="f-mail">Correo</label><input id="f-mail" type="email" autocomplete="email" required></div>
+<div><label for="f-tel2">Teléfono</label><input id="f-tel2" type="tel" autocomplete="tel" required></div>
+<div><label for="f-cp">Códigos postales</label><input id="f-cp" inputmode="numeric" value="28039" required></div>
+<div><label for="f-tipo">Tipo de lead</label><select id="f-tipo"><option value="exclusivo">Exclusivo · 89 € + IVA</option><option value="compartido">Compartido · 49 € + IVA</option></select></div>
+<input class="hp" type="text" id="f-web" tabindex="-1" autocomplete="off" aria-hidden="true">
+<label class="chk full"><input type="checkbox" id="f-ok" required><span>Acepto que Zonavende me contacte sobre esta solicitud. <a href="privacidad">Privacidad</a></span></label>
+<button class="btn full" type="submit">Enviar solicitud</button>
+<p class="msg full" id="f-msg" role="status"></p>
+</form>
+</div>
+</section>
+</main>
+
+<footer class="band">
+<div class="wrap">
+<a class="brand disp" href="#"><svg class="i"><use href="#i-sign"/></svg>ZONAVENDE</a>
+<p>Leads de propietarios para agencias inmobiliarias en España · © 2026 Zonavende</p>
+<p><a href="valoracion">¿Quieres vender tu casa?</a> · <a href="aviso-legal">Aviso legal</a> · <a href="privacidad">Privacidad</a></p>
+</div>
+</footer>
+
+<script>
+{
+const PROV=[["01","Araba/Álava"],["02","Albacete"],["03","Alicante"],["04","Almería"],["05","Ávila"],["06","Badajoz"],["07","Illes Balears"],["08","Barcelona"],["09","Burgos"],["10","Cáceres"],["11","Cádiz"],["12","Castellón"],["13","Ciudad Real"],["14","Córdoba"],["15","A Coruña"],["16","Cuenca"],["17","Girona"],["18","Granada"],["19","Guadalajara"],["20","Gipuzkoa"],["21","Huelva"],["22","Huesca"],["23","Jaén"],["24","León"],["25","Lleida"],["26","La Rioja"],["27","Lugo"],["28","Madrid"],["29","Málaga"],["30","Murcia"],["31","Navarra"],["32","Ourense"],["33","Asturias"],["34","Palencia"],["35","Las Palmas"],["36","Pontevedra"],["37","Salamanca"],["38","Santa Cruz de Tenerife"],["39","Cantabria"],["40","Segovia"],["41","Sevilla"],["42","Soria"],["43","Tarragona"],["44","Teruel"],["45","Toledo"],["46","Valencia"],["47","Valladolid"],["48","Bizkaia"],["49","Zamora"],["50","Zaragoza"],["51","Ceuta"],["52","Melilla"]];
+const SAMPLE={
+"28":{cp:"28039",city:"Madrid",barrio:"Tetuán",inm:"Piso · 3 hab. · 85 m²",plazo:"en menos de 3 meses",mot:"Se muda a otra ciudad",hora:"de 18 a 20 h",nom:"Lucía M.",tel:"6•• ••• 318",hace:"hace 4 min"},
+"08":{cp:"08025",city:"Barcelona",barrio:"Gràcia",inm:"Piso · 2 hab. · 64 m²",plazo:"en 3 a 6 meses",mot:"Compra una vivienda más grande",hora:"por la mañana",nom:"Jordi P.",tel:"6•• ••• 742",hace:"hace 11 min"},
+"07":{cp:"07760",city:"Ciutadella",barrio:"Menorca",inm:"Casa · 4 hab. · 140 m²",plazo:"en menos de 3 meses",mot:"Herencia",hora:"de 17 a 20 h",nom:"Toni C.",tel:"6•• ••• 059",hace:"hace 2 min"},
+"46":{cp:"46022",city:"València",barrio:"Camins al Grau",inm:"Piso · 3 hab. · 98 m²",plazo:"en 3 a 6 meses",mot:"Cambio de vivienda",hora:"a mediodía",nom:"Amparo S.",tel:"6•• ••• 610",hace:"hace 7 min"},
+"29":{cp:"29640",city:"Fuengirola",barrio:"Los Boliches",inm:"Apartamento · 1 hab. · 52 m²",plazo:"en menos de 3 meses",mot:"Vende una vivienda alquilada",hora:"de 10 a 13 h",nom:"Peter H.",tel:"6•• ••• 284",hace:"hace 15 min"},
+"41":{cp:"41005",city:"Sevilla",barrio:"Nervión",inm:"Piso · 4 hab. · 120 m²",plazo:"en 6 a 12 meses",mot:"Los hijos se han ido de casa",hora:"de 19 a 21 h",nom:"Rocío G.",tel:"6•• ••• 437",hace:"hace 6 min"},
+"03":{cp:"03540",city:"Alicante",barrio:"Playa de San Juan",inm:"Ático · 2 hab. · 75 m²",plazo:"en 3 a 6 meses",mot:"Se jubila y vuelve a su pueblo",hora:"por la tarde",nom:"Mario L.",tel:"6•• ••• 925",hace:"hace 9 min"},
+"48":{cp:"48014",city:"Bilbao",barrio:"Deusto",inm:"Piso · 3 hab. · 90 m²",plazo:"en menos de 3 meses",mot:"Traslado de trabajo",hora:"de 14 a 16 h",nom:"Ane E.",tel:"6•• ••• 173",hace:"hace 3 min"}};
+const PRICE={exclusivo:89,compartido:49};
+const T0=Date.now();
+const NOTE={exclusivo:"Solo tu agencia recibe a los propietarios de este código postal.",compartido:"Cada propietario lo reciben como mucho dos agencias de la zona."};
+const $=s=>document.querySelector(s);
+const eur=n=>new Intl.NumberFormat("es-ES",{style:"currency",currency:"EUR",minimumFractionDigits:n%1?2:0,maximumFractionDigits:2}).format(n);
+const prov=$("#prov"),cp=$("#cp"),err=$("#cp-err"),go=$("#go"),sign=$("#sign");
+const set=(id,t)=>{$(id).textContent=t};
+prov.innerHTML=PROV.map(([c,n])=>`<option value="${c}">${n}</option>`).join("");
+prov.value="28";
+const leadOf=c=>SAMPLE[c]||{cp:c+"001",city:PROV.find(p=>p[0]===c)[1],barrio:"centro",inm:"Piso · 3 hab. · 90 m²",plazo:"en 3 a 6 meses",mot:"Cambio de vivienda",hora:"de 17 a 20 h",nom:"Ana R.",tel:"6•• ••• 205",hace:"hace 8 min"};
+const tipo=()=>document.querySelector("input[name=tipo]:checked").value;
+function render(swing){
+const L=leadOf(prov.value);
+set("#s-a",L.inm);set("#s-b",L.cp+" "+L.city);set("#s-c","vende "+L.plazo);set("#s-d","tel. "+L.tel);
+set("#f-nom",L.nom);set("#f-tel",L.tel);set("#f-inm",L.inm);set("#f-ubi",L.cp+" "+L.city+" · "+L.barrio);set("#f-plazo",L.plazo);set("#f-mot",L.mot);set("#f-hora",L.hora);set("#f-hace",L.hace);
+set("#fh","Nuevo lead · "+(tipo()==="exclusivo"?"Exclusivo":"Compartido"));
+set("#tipo-note",NOTE[tipo()]);
+set("#go","Reservar el "+(cp.value.length===5?cp.value:L.cp));
+if(swing&&!matchMedia("(prefers-reduced-motion: reduce)").matches){sign.classList.remove("swing");void sign.offsetWidth;sign.classList.add("swing")}
+}
+function checkCp(final){
+const v=cp.value;
+if(v.length>=2){const p=v.slice(0,2);if(!PROV.some(x=>x[0]===p)){err.textContent="Ese código postal no existe: en España empiezan por 01 a 52.";return false}
+if(prov.value!==p){prov.value=p;render(true)}}
+if(final&&v.length!==5){err.textContent="Escribe los 5 dígitos del código postal.";return false}
+err.textContent="";return true;
+}
+prov.addEventListener("change",()=>{cp.value=leadOf(prov.value).cp;err.textContent="";render(true)});
+cp.addEventListener("input",()=>{cp.value=cp.value.replace(/\D/g,"").slice(0,5);checkCp(false);render(false)});
+document.querySelectorAll("input[name=tipo]").forEach(r=>r.addEventListener("change",()=>render(false)));
+$("#zona").addEventListener("submit",e=>{e.preventDefault();if(!checkCp(true)){cp.focus();return}
+$("#f-cp").value=cp.value;$("#f-tipo").value=tipo();$("#reservar").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});setTimeout(()=>$("#f-nombre").focus({preventScroll:true}),400)});
+const n=$("#n");
+function calc(){const k=+n.value;set("#n-out",k);set("#r-co",eur(k*PRICE.compartido)+" + IVA");set("#r-ex",eur(k*PRICE.exclusivo)+" + IVA");set("#r-iva","Con IVA (21 %): "+eur(k*PRICE.compartido*1.21)+" y "+eur(k*PRICE.exclusivo*1.21))}
+n.addEventListener("input",calc);
+$("#alta").addEventListener("submit",e=>{e.preventDefault();const f=e.target;const bad=[...f.querySelectorAll("[required]")].find(x=>!x.checkValidity());
+if(bad){set("#f-msg",bad.type==="checkbox"?"Marca la casilla para que podamos contactarte.":bad.type==="email"?"Revisa el correo: falta algo o tiene un formato raro.":"Rellena «"+f.querySelector(`label[for=${bad.id}]`).textContent+"».");bad.focus();return}
+const btn=f.querySelector("button[type=submit]");btn.disabled=true;set("#f-msg","Enviando…");
+fetch("https://oehvonmvqzpokbvxggoy.supabase.co/functions/v1/zv-solicitud",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({tipo:"agencia",nombre:$("#f-nombre").value.trim(),agencia:$("#f-agencia").value.trim(),email:$("#f-mail").value.trim(),telefono:$("#f-tel2").value,cps:$("#f-cp").value,tipo_lead:$("#f-tipo").value,acepta:$("#f-ok").checked,consentimiento:"agen-v1",web:$("#f-web").value,ms:Date.now()-T0,pagina:location.pathname})})
+.then(r=>r.json().then(j=>({r,j}))).then(({r,j})=>{if(r.ok&&j.ok){f.reset();set("#f-msg","Recibido. Te escribimos en un día laborable con la disponibilidad de tu zona.")}else{set("#f-msg",j.campos&&j.campos.includes("cps")?"Revisa los códigos postales: 5 cifras, separados por comas.":j.campos&&j.campos.includes("telefono")?"Revisa el teléfono: 9 cifras.":"No se ha podido enviar. Inténtalo de nuevo.")}})
+.catch(()=>set("#f-msg","No se ha podido enviar. Revisa tu conexión e inténtalo de nuevo.")).finally(()=>{btn.disabled=false})});
+const W=[[50,20,.55,1],[235,20,.3,0],[420,20,.7,2],[50,260,.42,3],[235,260,.62,0],[420,260,.22,0]];
+const plant=`<path d="M6 180h26l-4 20H10z" fill="#b4532a"/><rect x="3" y="176" width="32" height="6" rx="2" fill="#c8653a"/><circle cx="12" cy="166" r="11" fill="#3f7a3c"/><circle cx="26" cy="162" r="12" fill="#4f8f45"/><circle cx="19" cy="152" r="10" fill="#45843f"/><circle cx="11" cy="157" r="4" fill="#d7263d"/><circle cx="25" cy="149" r="4" fill="#e23a4f"/><circle cx="30" cy="160" r="3.5" fill="#d7263d"/>`;
+const mini=r=>`<g transform="translate(32 126) rotate(${r})"><path d="M12 0 17-9M58 0 53-9" stroke="#2b2b2b" stroke-width="1.6"/><rect width="70" height="50" rx="2" fill="#ff5a1f"/><text x="35" y="17" text-anchor="middle" font-family="Archivo,sans-serif" font-stretch="68%" font-weight="800" font-size="15" fill="#141414">SE VENDE</text><rect x="6" y="23" width="58" height="21" rx="1.5" fill="#fff"/><path d="M12 36q4-7 8 0t8 0 8 0 8 0 8 0" stroke="#141414" stroke-width="2" fill="none"/></g>`;
+const win=([x,y,f,e])=>{const ph=Math.round(184*f);return `<g transform="translate(${x} ${y})"><rect x="-7" y="-7" width="144" height="214" fill="#d6ccbe"/><rect x="-7" y="-7" width="144" height="5" fill="#c3b8a8"/><rect width="130" height="200" fill="#fbfaf7"/><rect x="8" y="8" width="114" height="184" fill="url(#gl)"/><path d="M8 130 70 8h26L8 182z" fill="#fff" opacity=".07"/><rect x="63" y="8" width="4" height="184" fill="#fbfaf7"/><rect x="8" y="8" width="114" height="${ph}" fill="url(#sl)"/><rect x="8" y="${ph+5}" width="114" height="4" fill="#9d9282"/>${e===1?plant:""}<rect x="-20" y="212" width="170" height="10" fill="#000" opacity=".12"/><rect x="-22" y="200" width="174" height="12" fill="#ddd4c7"/><rect x="-22" y="200" width="174" height="2" fill="#f1ebe2"/><rect x="-16" y="124" width="162" height="72" fill="url(#br)"/><rect x="-18" y="118" width="166" height="6" rx="2" fill="#1b1b1b"/><rect x="-16" y="192" width="162" height="4" fill="#1b1b1b"/>${e===2?mini(-3):e===3?mini(2):""}</g>`};
+$("#facade").innerHTML=`<defs><linearGradient id="wl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3efe8"/><stop offset="1" stop-color="#ded5c8"/></linearGradient><linearGradient id="gl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b4755"/><stop offset="1" stop-color="#1e252d"/></linearGradient><pattern id="sl" width="12" height="7" patternUnits="userSpaceOnUse"><rect width="12" height="7" fill="#cfc5b6"/><rect y="5.5" width="12" height="1.5" fill="#ab9f8f"/></pattern><pattern id="br" width="11" height="72" patternUnits="userSpaceOnUse"><rect x="4" width="2.6" height="72" fill="#1b1b1b"/></pattern></defs><rect width="600" height="480" fill="url(#wl)"/><rect y="243" width="600" height="4" fill="#d8cfc2"/>${W.map(win).join("")}`;
+render(false);calc();
+}
+</script>
+</body>
+</html>
