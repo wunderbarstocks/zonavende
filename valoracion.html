@@ -34,7 +34,7 @@ h1,h2{text-wrap:balance}
 .brand{display:flex;align-items:center;gap:10px;font-size:26px;text-decoration:none}
 .brand .i{width:28px;height:28px}
 .nav a.l{font-weight:600;font-size:16px;padding:10px 0}
-.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:32px 56px;align-items:start}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);grid-template-rows:auto 1fr;gap:8px 56px;align-items:start}
 h1{font-size:clamp(44px,6vw,72px)}
 .sub{font-size:19px;max-width:40ch;margin-top:16px}
 .why{list-style:none;padding:0;margin:28px 0 0;display:grid;gap:12px;max-width:44ch}
@@ -75,6 +75,11 @@ input[aria-invalid=true]{border-color:#b3261e}
 .small{font-size:14px;color:#57514a}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .done{display:grid;gap:12px}
+.done[hidden]{display:none}
+.grid{grid-template-areas:"t f" "w f"}
+.t{grid-area:t}
+.w{grid-area:w}
+#f{grid-area:f}
 .done .disp{font-size:34px}
 .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:32px}
 .steps li{list-style:none}
@@ -94,7 +99,7 @@ footer{background:#141414;color:#efeae3}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px 32px;font-size:15px}
 footer nav{display:flex;flex-wrap:wrap;gap:8px 20px}
 footer a{color:#efeae3}
-@media (max-width:820px){.grid,.faq{grid-template-columns:minmax(0,1fr)}.why-wrap{order:2}.steps{grid-template-columns:minmax(0,1fr);gap:18px}.steps li{display:grid;grid-template-columns:52px minmax(0,1fr);gap:2px 16px}.steps .ic{grid-row:span 2;margin:0}}
+@media (max-width:820px){.grid,.faq{grid-template-columns:minmax(0,1fr)}.grid{grid-template-areas:"t" "f" "w";grid-template-rows:none;row-gap:24px}.steps{grid-template-columns:minmax(0,1fr);gap:18px}.steps li{display:grid;grid-template-columns:52px minmax(0,1fr);gap:2px 16px}.steps .ic{grid-row:span 2;margin:0}}
 @media (max-width:480px){.strip{padding:20px}.row{grid-template-columns:minmax(0,1fr)}h1{font-size:44px}}
 </style>
 </head>
@@ -114,9 +119,11 @@ footer a{color:#efeae3}
 <a class="l" href="./">Soy agencia</a>
 </nav>
 <div class="grid">
-<div class="why-wrap">
+<div class="t">
 <h1 class="disp">¿Cuánto vale tu casa?</h1>
 <p class="sub">Una agencia inmobiliaria de tu zona te hace una valoración gratuita y sin compromiso. Cuéntanos cómo es tu vivienda y te llaman.</p>
+</div>
+<div class="w">
 <ul class="why">
 <li><svg class="i"><use href="#i-ok"/></svg><span>Gratis y sin compromiso: no tienes que vender con nadie.</span></li>
 <li><svg class="i"><use href="#i-ok"/></svg><span>Te llama una agencia de tu zona, como mucho dos.</span></li>
