@@ -94,14 +94,23 @@ select,input,textarea{font:16px Archivo,sans-serif;width:100%;min-height:48px;pa
 .route h3{margin-bottom:6px}
 .route p{color:var(--mut)}
 .prices-band{background:var(--soft)}
-.prices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr)) minmax(0,1.15fr);gap:24px;margin-top:36px}
+.prices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:36px}
+.card .k{display:block;font-size:15px}
+.card .ex{font-size:15px;margin:0 4px}
+.zl{margin-top:18px;border:0}
+.zl summary{font-size:16px}
+.zl p{color:var(--mut);margin:0 0 8px;font-size:15px}
+.calc-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:16px;align-items:end}
 .card{background:var(--org);color:#141414;border-radius:6px;padding:12px 14px 20px;display:flex;flex-direction:column;box-shadow:0 14px 26px -18px rgba(90,25,0,.6)}
 .card .t{font-size:34px;text-align:center}
 .card .w{background:#fff;border-radius:4px;padding:12px 14px;margin:8px 0 16px;text-align:center}
 .card .p{font-size:clamp(52px,5.4vw,68px);line-height:1.05;white-space:nowrap}
 .card ul{margin:0;padding-left:20px;font-size:16px;display:grid;gap:4px}
-.calc{border:2px solid var(--ink);border-radius:6px;padding:22px;display:grid;gap:12px;align-content:start;background:var(--bg)}
+.calc{border:2px solid var(--ink);border-radius:6px;padding:22px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px 40px;align-items:center;background:var(--bg);margin-top:24px}
+.calc h3{grid-column:1/-1}
+.calc select{border:2px solid var(--ink);background:var(--bg);color:var(--ink)}
 .calc input{border:0;padding:0;background:transparent;accent-color:var(--org);min-height:44px}
+.res{border-top:0!important;padding-top:0!important}
 .calc .n{font-size:34px}
 .res{display:grid;grid-template-columns:minmax(0,1fr) max-content;gap:6px 14px;border-top:1px solid var(--line);padding-top:14px;align-items:baseline}
 .res strong{font-size:20px;font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}
@@ -129,7 +138,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-ite
 footer .brand{font-size:24px;margin:0}
 footer p{color:#bdb5ab;font-size:15px}
 @media (prefers-reduced-motion:reduce){.swing{animation:none}.btn{transition:none}}
-@media (max-width:980px){.nav .l2{display:none}.prices{grid-template-columns:repeat(2,minmax(0,1fr))}.calc{grid-column:1/-1}}
+@media (max-width:980px){.nav .l2{display:none}}
+@media (max-width:780px){.calc,.calc-in{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:900px){.route{grid-template-columns:minmax(0,1fr);gap:22px}.route::before{left:27px;right:auto;top:30px;bottom:30px;width:4px;height:auto}.route li{display:grid;grid-template-columns:58px minmax(0,1fr);gap:2px 18px}.route .ic{grid-row:span 2;margin:0}}
 @media (max-width:780px){.top,.stage,.two,.faq{grid-template-columns:minmax(0,1fr)}.stage>div:last-child{order:-1}.pic{min-height:330px}.cap{text-align:left}}
 @media (max-width:600px){.nav .l{display:none}.btn.nb{padding:0 16px;min-height:44px;font-size:16px}.prices,.form,.row2{grid-template-columns:minmax(0,1fr)}.strip{padding:20px}.pic{min-height:300px}.sign{width:72%}.ficha dl{grid-template-columns:minmax(0,1fr)}.ficha dd{border-top:0;padding-top:0}}
@@ -168,8 +178,8 @@ footer p{color:#bdb5ab;font-size:15px}
 </div>
 <p class="err" id="cp-err" role="alert"></p>
 <div class="seg" role="radiogroup" aria-label="Tipo de lead">
-<input type="radio" id="t-ex" name="tipo" value="exclusivo" checked><label for="t-ex">Exclusivo<span>89 € + IVA por lead</span></label>
-<input type="radio" id="t-co" name="tipo" value="compartido"><label for="t-co">Compartido<span>49 € + IVA por lead</span></label>
+<input type="radio" id="t-ex" name="tipo" value="exclusivo" checked><label for="t-ex">Exclusivo<span id="p-ex">169 € + IVA por lead</span></label>
+<input type="radio" id="t-co" name="tipo" value="compartido"><label for="t-co">Compartido<span id="p-co">89 € + IVA por lead</span></label>
 </div>
 <p class="note" id="tipo-note">Solo tu agencia recibe a los propietarios de este código postal.</p>
 <button class="btn" id="go" type="submit">Reservar el 28039</button>
@@ -231,18 +241,21 @@ footer p{color:#bdb5ab;font-size:15px}
 <section class="band prices-band" id="precios">
 <div class="wrap">
 <h2 class="disp">Precio por lead, a la vista.</h2>
-<p class="lead mut">Cargas saldo y cada lead se descuenta al recibirlo. Puedes pausar o cambiar de zona cuando quieras.</p>
+<p class="lead mut">El precio depende de la provincia: donde las viviendas valen más, el encargo vale más. Exclusivo: solo tu agencia recibe a ese propietario. Compartido: lo reciben como mucho dos agencias. Cargas saldo, cada lead se descuenta al recibirlo y puedes pausar cuando quieras.</p>
 <div class="prices">
-<div class="card"><b class="t disp">COMPARTIDO</b><div class="w"><div class="p hand">49 €</div><div>+ IVA por lead</div></div>
-<ul><li>Lo reciben como mucho 2 agencias</li><li>Bueno para probar una zona nueva</li><li>Misma ficha y misma garantía</li></ul></div>
-<div class="card"><b class="t disp">EXCLUSIVO</b><div class="w"><div class="p hand">89 €</div><div>+ IVA por lead</div></div>
-<ul><li>Solo para tu agencia</li><li>Nadie más recibe a ese propietario</li><li>Puedes reservar el código postal entero</li></ul></div>
+<div class="card"><b class="t disp">ZONA A</b><div class="w"><span class="k">Exclusivo</span><div class="p hand">169 €</div><span class="k">Compartido 89 € · + IVA por lead</span></div><p class="ex">Madrid, Barcelona, Illes Balears, Málaga y Gipuzkoa.</p></div>
+<div class="card"><b class="t disp">ZONA B</b><div class="w"><span class="k">Exclusivo</span><div class="p hand">129 €</div><span class="k">Compartido 69 € · + IVA por lead</span></div><p class="ex">Provincias de costa y grandes ciudades: Valencia, Alicante, Sevilla, Bizkaia, Canarias y más.</p></div>
+<div class="card"><b class="t disp">ZONA C</b><div class="w"><span class="k">Exclusivo</span><div class="p hand">89 €</div><span class="k">Compartido 49 € · + IVA por lead</span></div><p class="ex">Provincias de interior: Toledo, Burgos, León, Badajoz y más.</p></div>
+</div>
+<details class="zl"><summary>¿En qué zona está mi provincia?</summary><div id="zl"></div></details>
 <div class="calc">
 <h3>¿Cuánto gastarías al mes?</h3>
-<label for="n">Leads al mes: <span class="n disp" id="n-out">20</span></label>
-<input type="range" id="n" min="5" max="100" step="5" value="20">
-<div class="res"><span>Compartido</span><strong id="r-co">980 € + IVA</strong><span>Exclusivo</span><strong id="r-ex">1780 € + IVA</strong><span class="mut" id="r-iva">Con IVA (21 %): 1185,80 € y 2153,80 €</span></div>
+<div class="calc-in">
+<div><label for="cz">Zona</label><select id="cz"><option value="A">Zona A</option><option value="B">Zona B</option><option value="C">Zona C</option></select></div>
+<div><label for="n">Leads al mes: <span class="n disp" id="n-out">20</span></label>
+<input type="range" id="n" min="5" max="100" step="5" value="20"></div>
 </div>
+<div class="res"><span>Compartido</span><strong id="r-co">1780 € + IVA</strong><span>Exclusivo</span><strong id="r-ex">3380 € + IVA</strong><span class="mut" id="r-iva">Con IVA (21 %)</span></div>
 </div>
 </div>
 </section>
@@ -292,7 +305,7 @@ footer p{color:#bdb5ab;font-size:15px}
 <div><label for="f-mail">Correo</label><input id="f-mail" type="email" autocomplete="email" required></div>
 <div><label for="f-tel2">Teléfono</label><input id="f-tel2" type="tel" autocomplete="tel" required></div>
 <div><label for="f-cp">Códigos postales</label><input id="f-cp" inputmode="numeric" value="28039" required></div>
-<div><label for="f-tipo">Tipo de lead</label><select id="f-tipo"><option value="exclusivo">Exclusivo · 89 € + IVA</option><option value="compartido">Compartido · 49 € + IVA</option></select></div>
+<div><label for="f-tipo">Tipo de lead</label><select id="f-tipo"><option value="exclusivo">Exclusivo</option><option value="compartido">Compartido · máx. 2 agencias</option></select></div>
 <input class="hp" type="text" id="f-web" tabindex="-1" autocomplete="off" aria-hidden="true">
 <label class="chk full"><input type="checkbox" id="f-ok" required><span>Acepto que Zonavende me contacte sobre esta solicitud. <a href="privacidad">Privacidad</a></span></label>
 <button class="btn full" type="submit">Enviar solicitud</button>
@@ -322,7 +335,10 @@ const SAMPLE={
 "41":{cp:"41005",city:"Sevilla",barrio:"Nervión",inm:"Piso · 4 hab. · 120 m²",plazo:"en 6 a 12 meses",mot:"Los hijos se han ido de casa",hora:"de 19 a 21 h",nom:"Rocío G.",tel:"6•• ••• 437",hace:"hace 6 min"},
 "03":{cp:"03540",city:"Alicante",barrio:"Playa de San Juan",inm:"Ático · 2 hab. · 75 m²",plazo:"en 3 a 6 meses",mot:"Se jubila y vuelve a su pueblo",hora:"por la tarde",nom:"Mario L.",tel:"6•• ••• 925",hace:"hace 9 min"},
 "48":{cp:"48014",city:"Bilbao",barrio:"Deusto",inm:"Piso · 3 hab. · 90 m²",plazo:"en menos de 3 meses",mot:"Traslado de trabajo",hora:"de 14 a 16 h",nom:"Ane E.",tel:"6•• ••• 173",hace:"hace 3 min"}};
-const PRICE={exclusivo:89,compartido:49};
+const ZP={A:{exclusivo:169,compartido:89},B:{exclusivo:129,compartido:69},C:{exclusivo:89,compartido:49}};
+const ZA=["28","08","07","29","20"];
+const ZC=["02","05","06","09","10","13","16","19","22","23","24","25","26","27","32","34","37","40","42","44","45","49","51","52"];
+const zoneOf=c=>ZA.includes(c)?"A":ZC.includes(c)?"C":"B";
 const T0=Date.now();
 const NOTE={exclusivo:"Solo tu agencia recibe a los propietarios de este código postal.",compartido:"Cada propietario lo reciben como mucho dos agencias de la zona."};
 const $=s=>document.querySelector(s);
@@ -338,7 +354,10 @@ const L=leadOf(prov.value);
 set("#s-a",L.inm);set("#s-b",L.cp+" "+L.city);set("#s-c","vende "+L.plazo);set("#s-d","tel. "+L.tel);
 set("#f-nom",L.nom);set("#f-tel",L.tel);set("#f-inm",L.inm);set("#f-ubi",L.cp+" "+L.city+" · "+L.barrio);set("#f-plazo",L.plazo);set("#f-mot",L.mot);set("#f-hora",L.hora);set("#f-hace",L.hace);
 set("#fh","Nuevo lead · "+(tipo()==="exclusivo"?"Exclusivo":"Compartido"));
-set("#tipo-note",NOTE[tipo()]);
+const z=zoneOf(prov.value),P=ZP[z],pn=PROV.find(p=>p[0]===prov.value)[1];
+set("#p-ex",P.exclusivo+" € + IVA por lead");set("#p-co",P.compartido+" € + IVA por lead");
+set("#tipo-note",NOTE[tipo()]+" "+pn+" es zona "+z+".");
+$("#cz").value=z;calc();
 set("#go","Reservar el "+(cp.value.length===5?cp.value:L.cp));
 if(swing&&!matchMedia("(prefers-reduced-motion: reduce)").matches){sign.classList.remove("swing");void sign.offsetWidth;sign.classList.add("swing")}
 }
@@ -355,8 +374,10 @@ document.querySelectorAll("input[name=tipo]").forEach(r=>r.addEventListener("cha
 $("#zona").addEventListener("submit",e=>{e.preventDefault();if(!checkCp(true)){cp.focus();return}
 $("#f-cp").value=cp.value;$("#f-tipo").value=tipo();$("#reservar").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});setTimeout(()=>$("#f-nombre").focus({preventScroll:true}),400)});
 const n=$("#n");
-function calc(){const k=+n.value;set("#n-out",k);set("#r-co",eur(k*PRICE.compartido)+" + IVA");set("#r-ex",eur(k*PRICE.exclusivo)+" + IVA");set("#r-iva","Con IVA (21 %): "+eur(k*PRICE.compartido*1.21)+" y "+eur(k*PRICE.exclusivo*1.21))}
+function calc(){const k=+n.value,P=ZP[$("#cz").value];set("#n-out",k);set("#r-co",eur(k*P.compartido)+" + IVA");set("#r-ex",eur(k*P.exclusivo)+" + IVA");set("#r-iva","Con IVA (21 %): "+eur(k*P.compartido*1.21)+" y "+eur(k*P.exclusivo*1.21))}
 n.addEventListener("input",calc);
+$("#cz").addEventListener("change",calc);
+$("#zl").innerHTML=["A","B","C"].map(z=>`<p><strong>Zona ${z}:</strong> ${PROV.filter(p=>zoneOf(p[0])===z).map(p=>p[1]).join(", ")}.</p>`).join("");
 $("#alta").addEventListener("submit",e=>{e.preventDefault();const f=e.target;const bad=[...f.querySelectorAll("[required]")].find(x=>!x.checkValidity());
 if(bad){set("#f-msg",bad.type==="checkbox"?"Marca la casilla para que podamos contactarte.":bad.type==="email"?"Revisa el correo: falta algo o tiene un formato raro.":"Rellena «"+f.querySelector(`label[for=${bad.id}]`).textContent+"».");bad.focus();return}
 const btn=f.querySelector("button[type=submit]");btn.disabled=true;set("#f-msg","Enviando…");
